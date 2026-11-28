@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>افغان مال | AFGHAN MALL</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #f3f5f8;
+  color: #17243b;
+}
+
+header {
+  background: #14283f;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
+nav {
+  background: white;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #14283f;
+  font-weight: bold;
+}
+
+.hero {
+  background: linear-gradient(135deg,#14283f,#355777);
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 27px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px rgba(0,0,0,.06);
+  margin-bottom: 20px;
+}
+
+button {
+  background: #14283f;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 13px 20px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #355777;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin: 10px 0;
+  font-size: 15px;
+}
+
+.soon {
+  opacity: .55;
+}
+
+footer {
+  background: #14283f;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>افغان مال | AFGHAN MALL</h1>
+  <p>خدمات اسناد، ساده، شفاف و قابل پیگیری</p>
+</header>
+
+<nav>
+  <a href="#services">خدمات</a>
+  <a href="#tracking">پیگیری درخواست</a>
+  <a href="#login">ورود مشتری</a>
+</nav>
+
+<section class="hero">
+  <h2>خدمات اداری شما، ساده‌تر از همیشه</h2>
+  <p>افغان مال برای ساده‌سازی دسترسی به خدمات اسناد</p>
+  <a href="#services">
+    <button>مشاهده خدمات</button>
+  </a>
+</section>
+
+<main class="container">
+
+<section id="services">
+<h2>خدمات ما</h2>
+
+<div class="services">
+
+<div class="card">
+<h3>آماده‌سازی اسناد</h3>
+<p>ارسال، بررسی و آماده‌سازی اسناد شما.</p>
+<button onclick="requestService('آماده‌سازی اسناد')">
+ثبت درخواست
+</button>
+</div>
+
+<div class="card">
+<h3>راهنمایی فیدا</h3>
+<p>ثبت درخواست جهت بررسی و راهنمایی مراحل فیدا.</p>
+<button onclick="requestService('راهنمایی فیدا')">
+ثبت درخواست
+</button>
+</div>
+
+<div class="card soon">
+<h3>خدمات پاسپورت</h3>
+<p>به‌زودی فعال می‌شود.</p>
+</div>
+
+<div class="card soon">
+<h3>تکمیل هوشمند فورم</h3>
+<p>به‌زودی فعال می‌شود.</p>
+</div>
+
+</div>
+</section>
+
+<section id="tracking" class="card">
+<h2>پیگیری درخواست</h2>
+
+<input id="trackingCode"
+placeholder="کد درخواست خود را وارد کنید">
+
+<button onclick="trackRequest()">
+پیگیری
+</button>
+
+<p id="trackingResult"></p>
+</section>
+
+<section id="login" class="card">
+<h2>ورود مشتری</h2>
+
+<input placeholder="شماره تلفن">
+
+<button onclick="alert('ورود در نسخه بعدی فعال می‌شود')">
+ورود / ثبت‌نام
+</button>
+
+</section>
+
+</main>
+
+<footer>
+<p>AFGHAN MALL | افغان مال</p>
+<p>خدمات با احترام، شفافیت و سادگی</p>
+</footer>
+
+<script>
+
+function requestService(service) {
+  alert("خدمت " + service +
+  " انتخاب شد. ثبت واقعی در نسخه بعدی فعال می‌شود.");
+}
+
+function trackRequest() {
+
+  const code = document.getElementById("trackingCode").value;
+
+  if (!code.trim()) {
+
+    document.getElementById("trackingResult").innerText =
+    "لطفاً کد درخواست را وارد کنید.";
+
+    return;
+  }
+
+  document.getElementById("trackingResult").innerText =
+  "سیستم پیگیری هنوز به دیتابیس متصل نشده است.";
+
+}
+
+</script>
+
+</body>
+</html>
