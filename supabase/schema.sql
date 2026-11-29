@@ -44,6 +44,8 @@ begin
   if tg_op = 'INSERT' then
     new.request_code := 'AFM-' || to_char(now(), 'YYMM') || '-' ||
       upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8));
+    new.status := 'received';
+    new.admin_note := null;
     new.updated_at := now();
   else
     new.updated_at := now();
